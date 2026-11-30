@@ -56,7 +56,7 @@ $totaal = $aantal * $product['prijs'];
             <strong>Aantal:</strong> <?php echo $aantal; ?>
         </p>
 
-        <!-- Toon de totaalprijs in Nederlands valutaformaat (bijv. 12,50) -->
+        <!-- Toon de totaalprijs in Nederlands valutaformaat -->
         <p class="prijs">
             Totaal: € <?php echo number_format($totaal, 2, ',', '.'); ?>
         </p>

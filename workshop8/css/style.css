@@ -212,7 +212,11 @@ body {
   flex-wrap: wrap;
 }
 
+
+/* Bestelknop op de detailpagina (zonder standaard link-onderstreping) */
 .btn-bestellen {
+  display: inline-block;
+  text-decoration: none;
   background-color: cyan;
   color: #020617;
   font-weight: bold;
@@ -224,10 +228,12 @@ body {
   transition: background-color 0.2s, transform 0.1s;
 }
 
+/* Hover-effect voor de bestelknop */
 .btn-bestellen:hover {
   background-color: #60a5fa;
   color: white;
 }
+
 
 .btn-terug {
   color: cyan;
@@ -343,4 +349,44 @@ input.knop {
 
 .success-box p {
     font-size: 18px;
+}
+
+/* Hoofdcontainer van de fotogalerij (zet grote foto en thumbnails onder elkaar) */
+.gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Grote hoofdafbeelding op de detailpagina */
+#groot {
+  width: 380px;
+  height: 300px;
+  max-width: 100%;
+  border: 2px solid cyan;
+  border-radius: 15px;
+  object-fit: cover;
+}
+
+/* Rij met kleine voorbeeldfoto's (thumbnails) */
+.thumbs {
+  display: flex;
+  gap: 10px;
+}
+
+/* Opmaak van een individuele kleine thumbnail */
+.thumb {
+  width: 80px;
+  height: 65px;
+  object-fit: cover;
+  cursor: pointer;
+  border: 2px solid #475569;
+  border-radius: 8px;
+  transition: border-color 0.2s;
+}
+
+/* Cyaankleurige rand bij muis-hover of wanneer de thumbnail geselecteerd is */
+.thumb:hover,
+.thumb.actief {
+  border-color: cyan;
 }
