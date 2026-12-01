@@ -12,11 +12,19 @@ foreach ($input as $id) {
     }
 }
 
-arsort($teller);
+/* Part 1 - 3 meest voorkomende */
+$meeste = $teller;
+arsort($meeste);
 
-$top3 = array_slice(array_keys($teller), 0, 3);
+$top3 = array_slice(array_keys($meeste), 0, 3);
+$antwoord1 = $top3[0] * $top3[1] * $top3[2];
 
-$antwoord = $top3[0] * $top3[1] * $top3[2];
+/* Part 2 - 3 minst voorkomende */
+$minste = $teller;
+asort($minste);
+
+$bottom3 = array_slice(array_keys($minste), 0, 3);
+$antwoord2 = $bottom3[0] * $bottom3[1] * $bottom3[2];
 
 ?>
 <!DOCTYPE html>
@@ -31,8 +39,11 @@ $antwoord = $top3[0] * $top3[1] * $top3[2];
 <h1>🎄 Dag 1</h1>
 
 <div class="kaart">
-    <h2>Antwoord</h2>
-    <p class="resultaat"><?php echo $antwoord; ?></p>
+    <h2>Part 1</h2>
+    <p class="resultaat"><?php echo $antwoord1; ?></p>
+
+    <h2>Part 2</h2>
+    <p class="resultaat"><?php echo $antwoord2; ?></p>
 
     <a href="index.html">Terug</a>
 </div>
