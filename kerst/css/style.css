@@ -1,40 +1,170 @@
-body {
-    font-family: Arial, sans-serif;
-    background: #0f172a;
-    color: white;
-    padding: 40px;
+/* Animatie voor vallende sneeuw */
+@keyframes sneeuwval {
+    0% { background-position: 0px 0px, 0px 0px, 0px 0px; }
+    100% { background-position: 500px 1000px, 400px 400px, 300px 300px; }
 }
 
+/* Animatie voor zwevende sneeuwvlok */
+@keyframes vlokkenDwarrel {
+    0% { transform: translateY(-10vh) rotate(0deg); }
+    100% { transform: translateY(110vh) rotate(360deg); }
+}
+
+/* Animatie voor knipperende kerstlichtjes */
+@keyframes kerstverlichting {
+    0%, 100% { box-shadow: 0 0 25px #ef4444, 0 0 50px #ef4444, inset 0 0 20px #fbbf24; }
+    33% { box-shadow: 0 0 25px #22c55e, 0 0 50px #22c55e, inset 0 0 20px #fbbf24; }
+    66% { box-shadow: 0 0 25px #fbbf24, 0 0 50px #fbbf24, inset 0 0 20px #ef4444; }
+}
+
+/* Animatie voor glinsterende titel */
+@keyframes neonGloed {
+    from { text-shadow: 0 0 10px #fff, 0 0 20px #ef4444, 0 0 35px #ef4444; }
+    to { text-shadow: 0 0 20px #fff, 0 0 35px #fbbf24, 0 0 50px #22c55e; }
+}
+
+/* Algemene pagina-opmaak en sneeuwachtergrond */
+body {
+    font-family: 'Georgia', serif;
+    background-image: 
+        radial-gradient(white 2.5px, transparent 0),
+        radial-gradient(rgba(255,255,255,0.85) 2px, transparent 0),
+        radial-gradient(rgba(255,255,255,0.6) 1.5px, transparent 0),
+        radial-gradient(circle at top, #0c2b1a 0%, #041009 70%, #2a0808 100%);
+    background-size: 500px 500px, 400px 400px, 300px 300px, 100% 100%;
+    animation: sneeuwval 12s linear infinite;
+    color: #fffdf7;
+    padding: 60px 40px 40px 40px;
+    overflow-x: hidden;
+    min-height: 100vh;
+    position: relative;
+}
+
+/* Kerstslinger bovenaan het scherm */
+body::before {
+    content: "🔴 🟢 🟡 🔵 🔴 🟢 🟡 🔵 🔴 🟢 🟡 🔵 🔴 🟢 🟡 🔵 🔴 🟢 🟡 🔵 🔴 🟢 🟡 🔵";
+    position: fixed;
+    top: -5px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-size: 1.4em;
+    letter-spacing: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-shadow: 0 0 15px #fbbf24;
+    z-index: 100;
+    pointer-events: none;
+}
+
+/* Grote zwevende sneeuwvlok op de achtergrond */
+body::after {
+    content: "❄️";
+    position: fixed;
+    top: 0;
+    left: 15%;
+    font-size: 3em;
+    opacity: 0.35;
+    animation: vlokkenDwarrel 10s linear infinite;
+    pointer-events: none;
+}
+
+/* Hoofdtitel met kerstversiering */
 h1 {
     text-align: center;
-    color: #22c55e;
+    color: #fff;
+    font-size: 3.4em;
+    animation: neonGloed 1.5s ease-in-out infinite alternate;
+    margin-bottom: 35px;
+    letter-spacing: 2px;
 }
 
+h1::before { content: "🎄🔔✨ "; }
+h1::after { content: " ✨🦌🎅"; }
+
+/* Kerstkaart met zuurstokrand */
 .kaart {
-    background: #1e293b;
-    padding: 20px;
-    margin: 20px auto;
-    border-radius: 12px;
+    background: 
+        radial-gradient(circle at center, #18422a 0%, #091d12 100%) padding-box,
+        repeating-linear-gradient(
+            45deg,
+            #dc2626,
+            #dc2626 15px,
+            #ffffff 15px,
+            #ffffff 30px,
+            #16a34a 30px,
+            #16a34a 45px,
+            #ffffff 45px,
+            #ffffff 60px
+        ) border-box;
+    border: 10px solid transparent;
+    padding: 35px;
+    margin: 30px auto;
+    border-radius: 24px;
     max-width: 700px;
-    box-shadow: 0 0 10px rgba(0,0,0,0.3);
+    animation: kerstverlichting 3s infinite;
+    position: relative;
 }
 
+/* Hulst en strik op de hoeken van de kaart */
+.kaart::before {
+    content: "🌿🍒";
+    position: absolute;
+    top: -18px;
+    left: -15px;
+    font-size: 2.2em;
+    transform: rotate(-15deg);
+    filter: drop-shadow(0 0 8px rgba(0,0,0,0.8));
+}
+
+.kaart::after {
+    content: "🎀";
+    position: absolute;
+    top: -20px;
+    right: -15px;
+    font-size: 2.4em;
+    transform: rotate(15deg);
+    filter: drop-shadow(0 0 8px rgba(0,0,0,0.8));
+}
+
+/* Kerstknoppen */
 a {
     display: inline-block;
-    background: #22c55e;
-    color: white;
+    background: linear-gradient(135deg, #dc2626 0%, #7f1d1d 100%);
+    color: #fffdf7;
     text-decoration: none;
-    padding: 10px 15px;
-    border-radius: 8px;
+    padding: 15px 28px;
+    border-radius: 50px;
+    font-weight: bold;
+    font-size: 1.15em;
+    border: 3px solid #fbbf24;
+    box-shadow: 0 5px 15px rgba(220, 38, 38, 0.7), inset 0 0 10px rgba(251, 191, 36, 0.4);
+    transition: all 0.3s ease;
 }
+
+a::before { content: "🎁 "; }
+a::after { content: " ✨"; }
 
 a:hover {
-    background: #16a34a;
+    transform: scale(1.1) rotate(-2deg);
+    background: linear-gradient(135deg, #16a34a 0%, #065f46 100%);
+    border-color: #ffffff;
+    box-shadow: 0 0 25px #fbbf24, 0 0 55px #22c55e;
 }
 
+/* Resultaatvak */
 .resultaat {
-    margin-top: 15px;
-    font-size: 20px;
-    color: #facc15;
+    margin-top: 25px;
+    padding: 18px;
+    background: linear-gradient(135deg, rgba(220, 38, 38, 0.25), rgba(251, 191, 36, 0.2));
+    border: 2px dashed #fbbf24;
+    border-radius: 15px;
+    font-size: 24px;
+    color: #fde047;
     font-weight: bold;
+    text-align: center;
+    text-shadow: 0 0 12px rgba(251, 191, 36, 0.9);
 }
+
+.resultaat::before { content: "🌟🎄 "; }
+.resultaat::after { content: " 🎄🌟"; }

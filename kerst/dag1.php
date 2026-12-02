@@ -48,5 +48,9 @@ $antwoord2 = $bottom3[0] * $bottom3[1] * $bottom3[2];
     <a href="index.html">Terug</a>
 </div>
 
+<audio autoplay loop controls>
+    <source src="purrple-cat-ice-palace-06-the-toymaker.mp3" type="audio/mpeg">
+</audio>
+
 </body>
 </html>
