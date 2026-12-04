@@ -1,60 +1,75 @@
 <?php
 
-$bestand = "input4.txt";
+// Bestand met de input
+$bestand = "input3.txt";
 
-$barcodes = file_exists($bestand)
-    ? array_map('trim', file($bestand, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES))
-    : [];
 
-// Hier komt het eindantwoord voor part 1
-$antwoord1 = 0;
+ // Zoekt de kleinste patroonlengte
 
-// Verwerk elke barcode afzonderlijk
-foreach ($barcodes as $barcode) {
-
-    // Lengte van de huidige barcode
+function berekenMinInstructies(string $barcode): int {
     $n = strlen($barcode);
 
-    // Test elke mogelijke patroonlengte
+    // Probeer elke lengte
     for ($lengte = 1; $lengte <= $n; $lengte++) {
-
         $geldig = true;
-        $patroon = [];
 
-        // Controleer of deze patroonlengte geldig is
-        for ($i = 0; $i < $n; $i++) {
+        // Loop door elke positie van het patroon
+        for ($start = 0; $start < $lengte; $start++) {
+            $bekendeKleur = null;
 
-            $teken = $barcode[$i];
+            // Kijk naar alle tekens die bij deze positie horen
+            for ($i = $start; $i < $n; $i += $lengte) {
+                $teken = $barcode[$i];
 
-            // Bepaal welke positie in het patroon hierbij hoort
-            $positie = $i % $lengte;
-
-            // ? mag elke kleur voorstellen
-            if ($teken === '?') {
-                continue;
-            }
-
-            // Controleer of dezelfde patroonpositie dezelfde kleur houdt
-            if (isset($patroon[$positie])) {
-
-                if ($patroon[$positie] !== $teken) {
-                    $geldig = false;
-                    break;
+                // ? maakt niet uit
+                if ($teken === '?') {
+                    continue;
                 }
 
-            } else {
-
-                // Eerste keer dat deze positie voorkomt
-                $patroon[$positie] = $teken;
+                // Eerste kleur onthouden
+                if ($bekendeKleur === null) {
+                    $bekendeKleur = $teken;
+                }
+                // Andere kleur gevonden = fout
+                elseif ($bekendeKleur !== $teken) {
+                    $geldig = false;
+                    break 2;
+                }
             }
         }
 
-        // Eerste geldige patroon gevonden
+        // Eerste geldige lengte teruggeven
         if ($geldig) {
-            $antwoord1 += $lengte;
-            break;
+            return $lengte;
         }
     }
+
+    // Anders hele lengte gebruiken
+    return $n;
+}
+
+// Bestaat het bestand?
+if (file_exists($bestand)) {
+
+    // Lees alle regels
+    $regels = file($bestand, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+
+    // Haal spaties weg
+    $barcodes = array_map('trim', $regels);
+
+    $antwoord1 = 0;
+
+    // Tel alle antwoorden op
+    foreach ($barcodes as $barcode) {
+        if ($barcode !== '') {
+            $antwoord1 += berekenMinInstructies($barcode);
+        }
+    }
+
+} else {
+
+    // Fout als bestand niet bestaat
+    $antwoord1 = "Bestand niet gevonden!";
 }
 
 ?>
