@@ -1,77 +1,85 @@
 <?php
 
-// Bestand met de input
 $bestand = "input3.txt";
 
-
- // Zoekt de kleinste patroonlengte
-
-function berekenMinInstructies(string $barcode): int {
+// Zoekt de kleinste patroonlengte die bij de barcode past
+function zoekPatroonLengte(string $barcode): int
+{
     $n = strlen($barcode);
 
-    // Probeer elke lengte
+    // Test alle mogelijke patroonlengtes
     for ($lengte = 1; $lengte <= $n; $lengte++) {
+
         $geldig = true;
 
-        // Loop door elke positie van het patroon
+        // Controleer elke positie van het patroon
         for ($start = 0; $start < $lengte; $start++) {
-            $bekendeKleur = null;
 
-            // Kijk naar alle tekens die bij deze positie horen
+            $kleur = null;
+
+            // Kijk naar alle tekens die bij dezelfde plek in het patroon horen
             for ($i = $start; $i < $n; $i += $lengte) {
+
                 $teken = $barcode[$i];
 
-                // ? maakt niet uit
+                // ? mag elke kleur voorstellen
                 if ($teken === '?') {
                     continue;
                 }
 
-                // Eerste kleur onthouden
-                if ($bekendeKleur === null) {
-                    $bekendeKleur = $teken;
+                // Bewaar de eerste gevonden kleur
+                if ($kleur === null) {
+                    $kleur = $teken;
                 }
-                // Andere kleur gevonden = fout
-                elseif ($bekendeKleur !== $teken) {
+
+                // Verschillende kleuren gevonden, dus geen geldig patroon
+                elseif ($kleur !== $teken) {
                     $geldig = false;
-                    break 2;
+                    break;
                 }
+            }
+
+            // Stop als het patroon al ongeldig is
+            if (!$geldig) {
+                break;
             }
         }
 
-        // Eerste geldige lengte teruggeven
+        // Eerste geldige patroon gevonden
         if ($geldig) {
             return $lengte;
         }
     }
 
-    // Anders hele lengte gebruiken
+    // Als niets werkt, is de hele barcode het patroon
     return $n;
 }
 
-// Bestaat het bestand?
 if (file_exists($bestand)) {
 
-    // Lees alle regels
+    // Lees alle regels uit het bestand
     $regels = file($bestand, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
 
-    // Haal spaties weg
+    // Verwijder eventuele spaties
     $barcodes = array_map('trim', $regels);
 
+    // PART 1: Bereken de som van alle barcode-patronen
     $antwoord1 = 0;
 
-    // Tel alle antwoorden op
     foreach ($barcodes as $barcode) {
-        if ($barcode !== '') {
-            $antwoord1 += berekenMinInstructies($barcode);
-        }
+        $antwoord1 += zoekPatroonLengte($barcode);
     }
+
+    // PART 2: Maak één grote barcode van alle regels samen
+    $groteBarcode = implode('', $barcodes);
+
+    $antwoord2 = zoekPatroonLengte($groteBarcode);
 
 } else {
 
-    // Fout als bestand niet bestaat
     $antwoord1 = "Bestand niet gevonden!";
+    $antwoord2 = "-";
 }
-
 ?>
 
 <!DOCTYPE html>
@@ -89,6 +97,9 @@ if (file_exists($bestand)) {
 
     <h2>Part 1</h2>
     <p class="resultaat"><?php echo $antwoord1; ?></p>
+
+    <h2>Part 2</h2>
+    <p class="resultaat"><?php echo $antwoord2; ?></p>
 
     <a href="index.html">Terug</a>
 
